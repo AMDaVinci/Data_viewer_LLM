@@ -5,9 +5,12 @@ __all__ = [
     "CreateUpdateMixin",
     "User",
     "File",
+    "History",
+
 ]
 
 from database import Base, db_model
 from mixins import IdIntPkMixin, CreateUpdateMixin
 from users import User
 from files import File
+from history import History

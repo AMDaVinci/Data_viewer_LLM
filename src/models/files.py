@@ -6,7 +6,7 @@ from models import Base, IdIntPkMixin, CreateUpdateMixin
 
 # Additional imports for relationships
 if TYPE_CHECKING:
-    from models import User
+    from models import User, History
 
 
 class File(Base, IdIntPkMixin, CreateUpdateMixin):
@@ -22,3 +22,4 @@ class File(Base, IdIntPkMixin, CreateUpdateMixin):
 
     # Relationships
     owner = relationship("User", back_populates="files")
+    analyses = relationship("History", back_populates="file")
