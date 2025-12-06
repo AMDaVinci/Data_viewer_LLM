@@ -7,7 +7,7 @@ from sqlalchemy.orm import mapped_column
 
 class IdIntPkMixin:
     __abstract__ = True
-    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True, index=True)
 
 
 class CreateUpdateMixin:
