@@ -1,9 +1,11 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import PostgresDsn
 
+
 class ServerSettings(BaseSettings):
-    host: str = 'localhost'
+    host: str = "localhost"
     port: int = 8000
+
 
 class DatabaseSettings(BaseSettings):
     url: PostgresDsn
@@ -20,10 +22,12 @@ class DatabaseSettings(BaseSettings):
         "pk": "pk_%(table_name)s",
     }
 
+
 class JwtSettings(BaseSettings):
     secret: str
     algorithm: str
     access_token_expire_minutes: int
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -39,5 +43,6 @@ class Settings(BaseSettings):
     jwt: JwtSettings
     server: ServerSettings = ServerSettings()
     db: DatabaseSettings
+
 
 settings = Settings()
