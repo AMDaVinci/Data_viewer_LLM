@@ -23,3 +23,4 @@ class File(Base, IdIntPkMixin, CreateUpdateMixin):
     # Relationships
     owner = relationship("User", back_populates="files")
     analyses = relationship("History", back_populates="file")
+    visualizations = relationship("Visualization", back_populates="file")
