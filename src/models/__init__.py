@@ -6,6 +6,7 @@ __all__ = [
     "User",
     "File",
     "History",
+    "Visualization",
 
 ]
 
@@ -14,3 +15,4 @@ from mixins import IdIntPkMixin, CreateUpdateMixin
 from users import User
 from files import File
 from history import History
+from visualizations import Visualization
