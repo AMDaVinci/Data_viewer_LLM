@@ -8,8 +8,8 @@ from models import Base, IdIntPkMixin, CreateUpdateMixin
 if TYPE_CHECKING:
     from models import User, File
 
-class History(Base, IdIntPkMixin,CreateUpdateMixin):
-    __tablename__ = "history"
+class AnalysisHistory(Base, IdIntPkMixin,CreateUpdateMixin):
+    __tablename__ = "analysis_history"
 
     user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id", ondelete="CASCADE"))
     file_id: Mapped[int] = mapped_column(Integer, ForeignKey("files.id", ondelete="CASCADE"))
