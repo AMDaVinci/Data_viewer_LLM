@@ -22,12 +22,20 @@ class DatabaseSettings(BaseSettings):
         "pk": "pk_%(table_name)s",
     }
 
+class PasswordSettings(BaseSettings):
+    hash_schema: str
 
 class JwtSettings(BaseSettings):
     secret: str
     algorithm: str
     access_token_expire_minutes: int
 
+class ApiV1Prefix(BaseSettings):
+    prefix: str = "/v1"
+    auth: str = "/auth"
+
+class ApiPrefix(BaseSettings):
+    v1: ApiV1Prefix = ApiV1Prefix()
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -40,8 +48,10 @@ class Settings(BaseSettings):
         env_nested_delimiter="__",
         env_prefix="CONFIG__",
     )
+    pwd: PasswordSettings
     jwt: JwtSettings
     server: ServerSettings = ServerSettings()
+    api: ApiPrefix = ApiPrefix()
     db: DatabaseSettings
 
 
