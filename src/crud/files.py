@@ -29,10 +29,10 @@ async def get_file(
         session: AsyncSession,
         file_id: int,
         user_id: Optional[int] = None
-) ->Optional[m_files.File]:
+) -> Optional[m_files.File]:
     stmt = select(m_files.File).where(m_files.File.id == file_id)
-    if user_id:
-        stmt = select(m_files.File).where(m_files.File.id == file_id, m_files.File.user_id == user_id)
+    if user_id is not None:
+        stmt = stmt.where(m_files.File.user_id == user_id)
     db_file = await session.scalar(stmt)
     return db_file
 

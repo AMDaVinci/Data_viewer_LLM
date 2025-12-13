@@ -1,10 +1,9 @@
+from typing import Optional
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func, desc
+from src.auth import auth
 from src.models import users as m_users
 from src.schemas import users as s_users
-from src.auth import auth
-from typing import List, Optional, Dict, Any
-from datetime import datetime, timedelta
 
 async def create_user(session: AsyncSession, user: s_users.UserCreate) -> m_users.User:
     hashed_password = auth.get_password_hash(user.password)

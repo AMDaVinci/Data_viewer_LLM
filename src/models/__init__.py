@@ -14,5 +14,5 @@ from database import Base, db_model
 from mixins import IdIntPkMixin, CreateUpdateMixin
 from users import User
 from files import File
-from analusis import AnalysisHistory
+from analysis import AnalysisHistory
 from visualizations import Visualization
