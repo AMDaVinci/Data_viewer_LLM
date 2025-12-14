@@ -1,8 +1,9 @@
 from typing import TYPE_CHECKING
-from sqlalchemy import Integer, String, Boolean, LargeBinary, ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from models import Base, IdIntPkMixin, CreateUpdateMixin
+from sqlalchemy import Boolean, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from models.database import Base
+from models.mixins import CreateUpdateMixin, IdIntPkMixin
 
 # Additional imports for relationships
 if TYPE_CHECKING:
@@ -20,4 +21,4 @@ class User(Base, IdIntPkMixin, CreateUpdateMixin):
 
     # Relationships
     files = relationship("File", back_populates="owner")
-    analyses = relationship("History", back_populates="user")
+    analyses = relationship("AnalysisHistory", back_populates="user")

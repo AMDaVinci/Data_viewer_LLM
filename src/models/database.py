@@ -1,19 +1,15 @@
-from datetime import datetime
 from typing import AsyncGenerator
 
-from sqlalchemy import MetaData, func
-from sqlalchemy.orm import (
-    DeclarativeBase,
-    Mapped,
-    mapped_column,
-)
+from sqlalchemy import MetaData
 from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
     async_sessionmaker,
     create_async_engine,
-    AsyncSession,
-    AsyncEngine,
 )
-
+from sqlalchemy.orm import (
+    DeclarativeBase,
+)
 from config import settings
 
 

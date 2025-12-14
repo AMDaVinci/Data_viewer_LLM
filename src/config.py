@@ -1,13 +1,13 @@
+from pydantic import BaseModel, PostgresDsn
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import PostgresDsn
 
 
-class ServerSettings(BaseSettings):
+class ServerSettings(BaseModel):
     host: str = "localhost"
     port: int = 8000
 
 
-class DatabaseSettings(BaseSettings):
+class DatabaseSettings(BaseModel):
     url: PostgresDsn
     echo: bool = False
     echo_pool: bool = False
@@ -22,34 +22,53 @@ class DatabaseSettings(BaseSettings):
         "pk": "pk_%(table_name)s",
     }
 
-class PasswordSettings(BaseSettings):
+
+class PasswordSettings(BaseModel):
     hash_schema: str
 
-class JwtSettings(BaseSettings):
+
+class JwtSettings(BaseModel):
     secret: str
     algorithm: str
     access_token_expire_minutes: int
 
-class ApiV1Prefix(BaseSettings):
+
+class DirectorySettings(BaseModel):
+    upload_dir: str = "./uploads"
+    plot_dir: str = "./static/plots"
+
+
+class LlmSettings(BaseModel):
+    host: str = "https://ollama.com"
+    model: str = "gpt-oss:120b-cloud"
+    api_key: str
+
+
+class ApiV1Prefix(BaseModel):
     prefix: str = "/v1"
     auth: str = "/auth"
+    files: str = "/files"
+    analysis: str = "/analysis"
+    visualization: str = "/visualization"
 
-class ApiPrefix(BaseSettings):
+
+class ApiPrefix(BaseModel):
     v1: ApiV1Prefix = ApiV1Prefix()
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=(
-            ".env.template",
-            ".env",
-        ),
+        env_file=("C:\PycharmProjects\Data_Viewer_LLM\src\.env",),
         env_file_encoding="utf-8",
         case_sensitive=False,
         env_nested_delimiter="__",
         env_prefix="CONFIG__",
+        extra="ignore",
     )
     pwd: PasswordSettings
     jwt: JwtSettings
+    directories: DirectorySettings = DirectorySettings()
+    llm: LlmSettings
     server: ServerSettings = ServerSettings()
     api: ApiPrefix = ApiPrefix()
     db: DatabaseSettings

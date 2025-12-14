@@ -1,8 +1,8 @@
-from pydantic import BaseModel, ConfigDict
-from typing import Optional, List, Dict, Any
 from datetime import datetime
+from typing import Any, Dict, List, Optional
 
-from schemas.analysis import AnalysisResponse
+from pydantic import BaseModel, ConfigDict
+
 
 class VisualizationConfig(BaseModel):
     plot_type: str
@@ -12,9 +12,11 @@ class VisualizationConfig(BaseModel):
     palette: Optional[str] = "viridis"
     figsize: Optional[tuple] = (10, 6)
 
+
 class VisualizationCreate(BaseModel):
     file_id: int
     config: VisualizationConfig
+
 
 class VisualizationResponse(BaseModel):
     id: int
@@ -24,9 +26,6 @@ class VisualizationResponse(BaseModel):
     created_at: datetime
     model_config = ConfigDict(from_attributes=True)
 
-class AnalysisResult(BaseModel):
-    analysis: AnalysisResponse
-    summary: Optional[str] = None
 
 class DashboardStats(BaseModel):
     total_files: int

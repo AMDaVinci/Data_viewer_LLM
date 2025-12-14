@@ -1,14 +1,17 @@
 from datetime import datetime
+from typing import Optional
 
 from pydantic import BaseModel, ConfigDict
-from typing import Optional
+
 
 class FileBase(BaseModel):
     original_filename: str
     file_type: str
 
+
 class FileCreate(FileBase):
     pass
+
 
 class FileInfo(FileBase):
     id: int
@@ -17,4 +20,3 @@ class FileInfo(FileBase):
     upload_date: datetime
     owner_username: str
     model_config = ConfigDict(from_attributes=True)
-
