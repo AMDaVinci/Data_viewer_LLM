@@ -23,30 +23,6 @@ class OllamaService:
         except Exception as e:
             return f"Error connecting to Ollama: {str(e)}"
 
-        #    async with httpx.AsyncClient(timeout=600.0) as client:
-        #        payload = {
-        #            "model": self.model,
-        #            "prompt": prompt,
-        #            "stream": False,
-        #            "options": {"temperature": 0.7, "top_p": 0.9},
-        #        }
-        #
-        #        response = await client.post(
-        #            f"{self.base_url}/api/generate", json=payload
-        #        )
-        #
-        #        if response.status_code == 200:
-        #            result = response.json()
-        #            return result.get("response", "No response from model")
-        #        else:
-        #            error_msg = f"Ollama API error: {response.status_code}"
-        #            if response.text:
-        #                error_msg += f" - {response.text}"
-        #            return error_msg
-        #
-        # except Exception as e:
-        #    return f"Error connecting to Ollama: {str(e)}"
-
     async def analyze_data(self, df_info: Dict[str, Any], user_prompt: str) -> str:
         """Analyze data using LLM"""
         prompt = f"""
