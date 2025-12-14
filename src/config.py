@@ -1,6 +1,9 @@
+from pathlib import Path
+
 from pydantic import BaseModel, PostgresDsn
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+BASE_DIR = Path(__file__).resolve().parent
 
 class ServerSettings(BaseModel):
     host: str = "localhost"
@@ -58,7 +61,8 @@ class ApiPrefix(BaseModel):
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=("C:\PycharmProjects\Data_Viewer_LLM\src\.env",),
+        env_file=(BASE_DIR/".env",
+                  BASE_DIR/".env.template"),
         env_file_encoding="utf-8",
         case_sensitive=False,
         env_nested_delimiter="__",
@@ -75,3 +79,5 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+print(BASE_DIR/".env")
