@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:latest
+    env_file:
+      - path: .env
+    environment:
+      POSTGRES_DB: src/${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  data_viewer:
+    build:
+      dockerfile: ./Dockerfile
+      context: .
+    ports:
+      - "8000:8000"
+    environment:
+      PATH: "/opt/venv/bin:$PATH"
+      CONFIG__DB__URL: ${CONFIG__DB__URL}
+      CONFIG__PWD__HASH_SCHEMA: ${CONFIG__PWD__HASH_SCHEMA}
+      CONFIG__JWT__SECRET: ${CONFIG__JWT__SECRET}
+      CONFIG__JWT__ALGORITHM: ${CONFIG__JWT__ALGORITHM}
+      CONFIG__JWT__ACCESS_TOKEN_EXPIRE_MINUTES: ${CONFIG__JWT__ACCESS_TOKEN_EXPIRE_MINUTES}
+      CONFIG__LLM__API_KEY: ${CONFIG__LLM__API_KEY}
+    volumes:
+      - .src/uploads:/data_viewer/src/uploads
+      - .src/static:/data_viewer/src/static
+    depends_on:
+      - postgres
+    command:
+      bash -c "
+      source /opt/venv/bin/activate &&
+      alembic upgrade head &&
+      uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+
+volumes:
+  postgres_data:
