@@ -39,6 +39,7 @@
   <component name="DBNavigator.Project.DatabaseFileManager">
     <open-files>
       <object connection-id="87d40ba7-20e5-4ede-859b-8521a9d431f3" object-ref="schemas/public/tables/analysis_history" />
+      <object connection-id="87d40ba7-20e5-4ede-859b-8521a9d431f3" object-ref="schemas/public/tables/users" />
     </open-files>
   </component>
   <component name="DBNavigator.Project.DatabaseSessionManager">
@@ -46,6 +47,7 @@
     <connection id="87d40ba7-20e5-4ede-859b-8521a9d431f3" />
   </component>
   <component name="DBNavigator.Project.DatasetFilterManager">
+    <filter-actions connection-id="87d40ba7-20e5-4ede-859b-8521a9d431f3" dataset="public.users" active-filter-id="EMPTY_FILTER" />
     <filter-actions connection-id="87d40ba7-20e5-4ede-859b-8521a9d431f3" dataset="public.analysis_history" active-filter-id="EMPTY_FILTER" />
     <filter-actions connection-id="a6977c3a-1e3c-4f1a-80aa-25dc835aabca" dataset="public.users" active-filter-id="EMPTY_FILTER" />
     <filter-actions connection-id="a6977c3a-1e3c-4f1a-80aa-25dc835aabca" dataset="public.files" active-filter-id="EMPTY_FILTER" />
