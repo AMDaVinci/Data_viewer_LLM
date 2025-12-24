@@ -11,7 +11,12 @@ class ServerSettings(BaseModel):
 
 
 class DatabaseSettings(BaseModel):
-    url: PostgresDsn
+    engine: str = "asyncpg"
+    name: str
+    user: str
+    password: str
+    host: str
+    port: int = 5432
     echo: bool = False
     echo_pool: bool = False
     pool_size: int = 50
@@ -24,6 +29,16 @@ class DatabaseSettings(BaseModel):
         "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
         "pk": "pk_%(table_name)s",
     }
+
+    def create_pg_url(self) -> str:
+        dsn = PostgresDsn(
+            f"postgresql+{self.engine}://{self.user}:{self.password}@{self.host}:{self.port}/{self.name}"
+        )
+        return dsn.encoded_string()
+
+    @property
+    def async_url(self) -> str:
+        return self.create_pg_url()
 
 
 class PasswordSettings(BaseModel):
@@ -79,5 +94,3 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
-
-print(BASE_DIR/".env")

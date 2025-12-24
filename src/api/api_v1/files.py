@@ -5,11 +5,10 @@ from typing import Annotated, List
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
-import crud
-import schemas
-from auth.auth import get_current_active_user
-from config import settings
-from models.database import db_model
+from src import crud, schemas
+from src.auth.auth import get_current_active_user
+from src.config import settings
+from src.models.database import db_model
 
 router = APIRouter(prefix=settings.api.v1.files, tags=["File Operations"])
 

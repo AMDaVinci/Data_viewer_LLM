@@ -4,13 +4,12 @@ from typing import Annotated, Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
-import crud
-import schemas
-from auth.auth import get_current_active_user
-from config import settings
-from models.database import db_model
-from services.file_processor import FileProcessor
-from services.visualization import VisualizationService
+from src import crud, schemas
+from src.auth.auth import get_current_active_user
+from src.config import settings
+from src.models.database import db_model
+from src.services.file_processor import FileProcessor
+from src.services.visualization import VisualizationService
 
 router = APIRouter(prefix=settings.api.v1.visualization, tags=["File Visualization"])
 

@@ -2,8 +2,8 @@ from typing import TYPE_CHECKING
 
 from sqlalchemy import ForeignKey, Integer, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from models.database import Base
-from models.mixins import CreateUpdateMixin, IdIntPkMixin
+from src.models.database import Base
+from src.models.mixins import CreateUpdateMixin, IdIntPkMixin
 
 # Additional imports for relationships
 if TYPE_CHECKING:

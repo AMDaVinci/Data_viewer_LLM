@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import (
 from sqlalchemy.orm import (
     DeclarativeBase,
 )
-from config import settings
+from src.config import settings
 
 
 class Base(DeclarativeBase):
@@ -50,7 +50,7 @@ class DatabaseModel:
 
 
 db_model = DatabaseModel(
-    url=str(settings.db.url),
+    url=settings.db.async_url,
     echo=settings.db.echo,
     echo_pool=settings.db.echo_pool,
     pool_size=settings.db.pool_size,

@@ -2,7 +2,7 @@ from typing import List, Optional
 
 from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from models import visualizations as m_visualizations
+from src.models import visualizations as m_visualizations
 
 
 async def create_visualization(

@@ -1,5 +1,5 @@
 __all__ = ["users", "analysis", "files", "token", "visualizations"]
-from schemas import (
+from src.schemas import (
     analysis,
     files,
     token,

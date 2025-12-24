@@ -1,8 +1,8 @@
 import uvicorn
 from fastapi import FastAPI
-from api import main_router
+from src.api import main_router
 
-from config import settings
+from src.config import settings
 
 app = FastAPI()
 app.include_router(main_router)

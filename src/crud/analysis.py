@@ -2,7 +2,7 @@ from typing import List, Optional
 
 from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from models import analysis as m_analysis
+from src.models import analysis as m_analysis
 
 
 async def create_analysis(

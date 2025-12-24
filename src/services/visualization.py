@@ -11,7 +11,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 
-from config import settings
+from src.config import settings
 
 
 class VisualizationService:

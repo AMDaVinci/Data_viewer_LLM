@@ -2,8 +2,8 @@ from typing import List, Optional
 
 from sqlalchemy import desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from models import files as m_files
-from schemas import files as s_files
+from src.models import files as m_files
+from src.schemas import files as s_files
 
 
 async def create_file(

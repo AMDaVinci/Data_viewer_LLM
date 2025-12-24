@@ -1,6 +1,6 @@
 __all__ = ["users", "analysis", "files", "visualizations"]
 
-from crud import (
+from src.crud import (
     analysis,
     files,
     users,

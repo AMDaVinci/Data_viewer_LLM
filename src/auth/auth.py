@@ -6,11 +6,13 @@ from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError, jwt
 from passlib.context import CryptContext
 from sqlalchemy.ext.asyncio import AsyncSession
-from config import settings
-from crud import users as c_users
-from models.database import db_model
-from schemas import token as s_token
-from schemas import users as s_users
+from src.config import settings
+from src.crud import users as c_users
+from src.models.database import db_model
+from src.schemas import (
+    token as s_token,
+    users as s_users
+)
 
 pwd_context = CryptContext(schemes=[settings.pwd.hash_schema], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/v1/auth/login")

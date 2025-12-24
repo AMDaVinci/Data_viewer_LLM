@@ -4,7 +4,7 @@ from .analysis import router as analysis_router
 from .auth import router as auth_router
 from .files import router as files_router
 from .visualization import router as visualization_router
-from config import settings
+from src.config import settings
 
 router = APIRouter(prefix=settings.api.v1.prefix)
 

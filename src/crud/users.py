@@ -2,9 +2,9 @@ from typing import Optional
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from auth import auth
-from models import users as m_users
-from schemas import users as s_users
+from src.auth import auth
+from src.models import users as m_users
+from src.schemas import users as s_users
 
 
 async def create_user(session: AsyncSession, user: s_users.UserCreate) -> m_users.User:

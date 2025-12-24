@@ -2,7 +2,7 @@ import json
 from typing import Any, Dict
 from ollama import AsyncClient
 
-from config import settings
+from src.config import settings
 
 
 class OllamaService:
