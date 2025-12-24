@@ -4,12 +4,17 @@ services:
     env_file:
       - path: .env
     environment:
-      POSTGRES_DB: src/${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      PGDATA: /var/lib/postgresql/data
+      POSTGRES_DB: ${CONFIG__DB__NAME}
+      POSTGRES_USER: ${CONFIG__DB__USER}
+      POSTGRES_PASSWORD: ${CONFIG__DB__PASSWORD}
+      PGDATA: /var/lib/postgresql/pgdata
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
     ports:
       - "5432:5432"
 
@@ -20,23 +25,26 @@ services:
     ports:
       - "8000:8000"
     environment:
-      PATH: "/opt/venv/bin:$PATH"
-      CONFIG__DB__URL: ${CONFIG__DB__URL}
+      #PATH: "/app/.venv/bin:$PATH"
+      CONFIG__DB__NAME: ${CONFIG__DB__NAME}
+      CONFIG__DB__HOST: postgres
+      CONFIG__DB__USER: ${CONFIG__DB__USER}
+      CONFIG__DB__PASSWORD: ${CONFIG__DB__PASSWORD}
       CONFIG__PWD__HASH_SCHEMA: ${CONFIG__PWD__HASH_SCHEMA}
       CONFIG__JWT__SECRET: ${CONFIG__JWT__SECRET}
       CONFIG__JWT__ALGORITHM: ${CONFIG__JWT__ALGORITHM}
       CONFIG__JWT__ACCESS_TOKEN_EXPIRE_MINUTES: ${CONFIG__JWT__ACCESS_TOKEN_EXPIRE_MINUTES}
       CONFIG__LLM__API_KEY: ${CONFIG__LLM__API_KEY}
     volumes:
-      - .src/uploads:/data_viewer/src/uploads
-      - .src/static:/data_viewer/src/static
+      - ./src/uploads:/data_viewer/src/uploads
+      - ./src/static:/data_viewer/src/static
     depends_on:
-      - postgres
-    command:
-      bash -c "
-      source /opt/venv/bin/activate &&
+      postgres:
+        condition: service_healthy
+    command: >
+      sh -c "
       alembic upgrade head &&
-      uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+      uvicorn main:app --host 0.0.0.0 --port 8000 --reload
       "
 
 volumes:
